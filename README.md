@@ -7,8 +7,10 @@ Designed for cross-platform compatibility, most modules are written in `.cljc`, 
 ## Features
 
 - **`clj-helper.i18n`**: Simple, lightweight internationalization (i18n) with fallbacks, region support, resolvers, and dynamic scoping (`with-lang`).
-- **`clj-helper.string`**: Random code generation (pseudo-random and cryptographically secure), high-precision unique IDs, string shortening, and parameter formatting.
-- **`clj-helper.vector`**: Advanced vector operations like element swapping (`swap-at`), moving (`move`), insertion (`insert-at`), and safe lookups.
+- **`clj-helper.string`**: Random code generation (pseudo-random and cryptographically secure), high-precision unique IDs, string shortening, CSV/integer-list parsing, quote stripping, and parameter formatting.
+- **`clj-helper.vector`**: Advanced vector operations like element swapping (`swap-at`), moving (`move`), block reordering (`reorder-block`), insertion (`insert-at`, `insert-all-at`), and safe lookups.
+- **`clj-helper.url`**: Cross-platform URL hostname extraction (`extract-host`), UTF-8 URI component encoding, and query string building (`build-query-string`).
+- **`clj-helper.env`**: `.env` file parser (`parse-dotenv`, `load-dotenv`) and typed environment lookups (`env-str`, `env-int`, `env-bool`, JVM only).
 - **`clj-helper.filter`**: Multi-attribute filtering (`filter-by-attrs`) supporting wildcards, blacklists, and case-insensitive search.
 - **`clj-helper.map`**: Utilities for updating map values and checking key equality (`key-equals?`).
 - **`clj-helper.binary`**: Multi-byte UTF-8 encoding/decoding, Base64 conversions, and byte buffer helpers (cross-platform).

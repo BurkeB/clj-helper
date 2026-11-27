@@ -45,6 +45,38 @@
   (into (subvec v 0 idx)
         (cons x (subvec v idx))))
 
+(defn insert-all-at
+  "Inserts all elements of `coll` into vector `v` at position `idx`."
+  [v idx coll]
+  {:pre [(integer? idx)
+         (<= 0 idx (count v))]}
+  (let [v (vec v)]
+    (-> (subvec v 0 idx)
+        (into coll)
+        (into (subvec v idx)))))
+
+(defn reorder-block
+  "Moves a single item or collection of items (`items-to-move`) before (`:before`)
+   or after (`:after`) `target-item` inside vector `v`, preserving relative order."
+  ([v items-to-move target-item]
+   (reorder-block v items-to-move target-item :before))
+  ([v items-to-move target-item position]
+   (let [v (vec v)
+         moving (if (or (sequential? items-to-move) (set? items-to-move))
+                  (vec items-to-move)
+                  [items-to-move])
+         moving-set (set moving)]
+     (if (or (empty? moving)
+             (contains? moving-set target-item)
+             (not (some #(= % target-item) v)))
+       v
+       (let [remaining (vec (remove moving-set v))
+             target-idx (first (keep-indexed (fn [i e] (when (= e target-item) i)) remaining))]
+         (if (some? target-idx)
+           (let [insert-idx (if (= position :after) (inc target-idx) target-idx)]
+             (insert-all-at remaining insert-idx moving))
+           v))))))
+
 (defn insert-at-safe
   "Like insert-at, but returns original v on any error."
   [v idx x]

@@ -8,6 +8,7 @@
 ;; SPDX-License-Identifier: EPL-2.0
 
 (ns clj-helper.string
+  (:refer-clojure :exclude [parse-long])
   (:require [clojure.string :as string]
             #?(:clj [clojure.edn :as edn]
                :cljs [cljs.reader :as edn]))
@@ -106,6 +107,61 @@
                  (if (js/isNaN res) nil res)))
       (catch #?(:clj Exception :cljs :default) _
         nil))))
+
+(defn parse-long
+  "Parses a string into a long integer, returns nil on failure."
+  [s]
+  (when (string? s)
+    (let [trimmed (string/trim s)]
+      (when-not (string/blank? trimmed)
+        (try
+          #?(:clj (Long/parseLong trimmed)
+             :cljs (when (re-matches #"^-?\d+$" trimmed)
+                     (let [res (js/parseInt trimmed 10)]
+                       (when-not (js/isNaN res) res))))
+          (catch #?(:clj Exception :cljs :default) _
+            nil))))))
+
+(defn split-csv
+  "Splits a comma-separated string into trimmed, non-blank strings."
+  [s]
+  (if (string/blank? s)
+    []
+    (->> (string/split s #",")
+         (map string/trim)
+         (remove string/blank?)
+         vec)))
+
+(defn parse-int-list
+  "Parses a number, sequence of numbers/strings, or comma-separated string
+   into a vector of longs, ignoring invalid entries."
+  [x]
+  (cond
+    (nil? x) []
+    (number? x) [(long x)]
+    (sequential? x) (->> x
+                         (keep #(if (number? %) (long %) (parse-long (str %))))
+                         vec)
+    :else (->> (split-csv (str x))
+               (keep parse-long)
+               vec)))
+
+(defn capitalize-first
+  "Uppercases only the first character of `s`, preserving the remaining casing."
+  [s]
+  (if (string/blank? s)
+    ""
+    (str (string/upper-case (subs s 0 1)) (subs s 1))))
+
+(defn strip-quotes
+  "Trims whitespace and removes matching surrounding single or double quotes."
+  [s]
+  (let [trimmed (string/trim (or s ""))]
+    (if (and (>= (count trimmed) 2)
+             (or (and (string/starts-with? trimmed "\"") (string/ends-with? trimmed "\""))
+                 (and (string/starts-with? trimmed "'") (string/ends-with? trimmed "'"))))
+      (subs trimmed 1 (dec (count trimmed)))
+      trimmed)))
 
 (defn quote-text [text]
   (str "»" text "«"))

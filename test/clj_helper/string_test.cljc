@@ -98,3 +98,22 @@
   (testing "param-string formatting with concise kwargs"
     (is (= (sut/param-string {:k "val"} :assign ":" :quote "'")
            "k:'val'"))))
+
+(deftest extended-string-helpers-test
+  (testing "parse-long"
+    (is (= 42 (sut/parse-long " 42 ")))
+    (is (= -7 (sut/parse-long "-7")))
+    (is (nil? (sut/parse-long "abc")))
+    (is (nil? (sut/parse-long nil))))
+  (testing "split-csv and parse-int-list"
+    (is (= ["a" "b" "c"] (sut/split-csv " a, , b , c ")))
+    (is (= [] (sut/split-csv "")))
+    (is (= [1 2 3] (sut/parse-int-list "1, bad, 2, 3")))
+    (is (= [5] (sut/parse-int-list 5)))
+    (is (= [10 20] (sut/parse-int-list ["10" 20 "nope"]))))
+  (testing "capitalize-first and strip-quotes"
+    (is (= "Myblog.org" (sut/capitalize-first "myblog.org")))
+    (is (= "GitHub" (sut/capitalize-first "gitHub")))
+    (is (= "" (sut/capitalize-first "")))
+    (is (= "hello" (sut/strip-quotes " \"hello\" ")))
+    (is (= "world" (sut/strip-quotes "'world'")))))

@@ -241,3 +241,15 @@
     (let [data [{"code" "A"} {"code" "B"}]]
       (is (= (get-index-by data "code" "B") 1)))))
 
+(deftest insert-all-at-and-reorder-block-test
+  (testing "insert-all-at inserts collection at position"
+    (is (= [1 :a :b 2 3] (insert-all-at [1 2 3] 1 [:a :b])))
+    (is (= [:a :b 1 2] (insert-all-at [1 2] 0 [:a :b])))
+    (is (= [1 2 :a :b] (insert-all-at [1 2] 2 [:a :b]))))
+  (testing "reorder-block moves single item and contiguous/non-contiguous blocks"
+    (is (= [3 1 2] (reorder-block [1 2 3] 3 1 :before)))
+    (is (= [1 3 2] (reorder-block [1 2 3] 3 1 :after)))
+    (is (= [2 3 1 4] (reorder-block [1 2 3 4] [2 3] 1 :before)))
+    (is (= [1 4 2 3] (reorder-block [1 2 3 4] [2 3] 4 :after)))
+    (is (= [1 2 3] (reorder-block [1 2 3] [1 2] 2 :before)))))
+
