@@ -25,6 +25,16 @@
 
 (deftest encode-and-query-string-test
   (is (= "hello%20world" (sut/encode-uri-component "hello world")))
+  (is (= "hello world" (sut/decode-uri-component "hello%20world")))
+  (is (= "a+b" (sut/decode-uri-component "a+b")))
+  (is (= "a b" (sut/decode-uri-component "a+b" {:plus-as-space? true})))
   (is (= "page=2&search=clojure%20lisp"
-         (sut/build-query-string [[:page 2] [:search "clojure lisp"] [:empty ""] [:ignored nil]]))))
+         (sut/build-query-string [[:page 2] [:search "clojure lisp"] [:empty ""] [:ignored nil]])))
+  (is (= {"page" "2" "search" "clojure lisp" "flag" ""}
+         (sut/parse-query-string "?page=2&search=clojure+lisp&flag")))
+  (is (= {:invite "abc-123" :next "/home"}
+         (sut/parse-query-string "invite=abc-123&next=%2Fhome" {:keywordize? true})))
+  (is (= {} (sut/parse-query-string "")))
+  (is (= {} (sut/parse-query-string nil))))
+
 

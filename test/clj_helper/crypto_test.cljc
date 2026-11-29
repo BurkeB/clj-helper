@@ -41,3 +41,24 @@
   (testing "base64-encode"
     (is (= (sut/base64-encode "hi") "aGk="))
     (is (= (sut/base64-encode "Hello World") "SGVsbG8gV29ybGQ="))))
+
+(deftest random-tokens-and-constant-time-eq-test
+  (testing "random-hex and random-token generate URL-safe CSPRNG strings"
+    (let [h1 (sut/random-hex 16)
+          h2 (sut/random-hex 16)
+          t1 (sut/random-token 32)
+          t2 (sut/random-token 32)]
+      (is (= 32 (count h1)))
+      (is (re-matches #"^[0-9a-f]{32}$" h1))
+      (is (not= h1 h2))
+      (is (= 43 (count t1)))
+      (is (re-matches #"^[A-Za-z0-9_-]{43}$" t1))
+      (is (not= t1 t2))))
+
+  (testing "constant-time=? compares strings accurately"
+    (is (true? (sut/constant-time=? "secret-token" "secret-token")))
+    (is (false? (sut/constant-time=? "secret-token" "secret-tokeN")))
+    (is (false? (sut/constant-time=? "short" "much-longer")))
+    (is (false? (sut/constant-time=? nil "abc")))
+    (is (false? (sut/constant-time=? nil nil)))))
+

@@ -84,3 +84,33 @@
      (contains? #{"true" "1" "yes" "on"} (str/lower-case (str/trim raw)))
      (boolean default))))
 
+(defn env-kw
+  "Resolves keyword key `k` from `System/getenv` / `dotenv` (trimmed & lowercased).
+   If `allowed` set is provided and the parsed keyword is not a member, falls back
+   to `default`."
+  ([dotenv k] (env-kw dotenv k nil nil))
+  ([dotenv k default] (env-kw dotenv k default nil))
+  ([dotenv k default allowed]
+   (if-let [raw (env-str dotenv k nil)]
+     (let [trimmed (str/trim raw)]
+       (if (str/blank? trimmed)
+         default
+         (let [kw (keyword (str/lower-case trimmed))]
+           (if (and allowed (not (contains? (set allowed) kw)))
+             default
+             kw))))
+     default)))
+
+(defn env-csv
+  "Resolves a comma-separated environment key `k` into a vector (or set when
+   `:as-set? true`) of trimmed non-blank strings. Supports `:lower-case? true`."
+  ([dotenv k] (env-csv dotenv k [] {}))
+  ([dotenv k default] (env-csv dotenv k default {}))
+  ([dotenv k default {:keys [lower-case? as-set?]}]
+   (if-let [raw (env-str dotenv k nil)]
+     (let [items (cond->> (s/split-csv raw)
+                   lower-case? (mapv str/lower-case))]
+       (if as-set? (set items) items))
+     (if as-set? (set default) (vec default)))))
+
+

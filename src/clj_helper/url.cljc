@@ -9,7 +9,7 @@
 (ns clj-helper.url
   "Cross-platform URL hostname extraction, URI component encoding, and query string helpers."
   (:require [clojure.string :as str])
-  #?(:clj (:import [java.net URI URLEncoder]
+  #?(:clj (:import [java.net URI URLDecoder URLEncoder]
                    [java.nio.charset StandardCharsets])))
 
 (defn- strip-host-prefixes [host prefixes]
@@ -60,4 +60,56 @@
                       "="
                       (encode-uri-component v)))))
        (str/join "&")))
+
+(defn decode-uri-component
+  "Percent-decodes a UTF-8 URI component string.
+   By default preserves literal `+` characters (RFC 3986); pass `{:plus-as-space? true}`
+   for `application/x-www-form-urlencoded` query strings.
+   Returns the original string unchanged if percent-encoding is malformed."
+  ([s] (decode-uri-component s {}))
+  ([s {:keys [plus-as-space?]}]
+   (when (some? s)
+     (let [raw (str s)]
+       (try
+         #?(:clj
+            (let [prepped (if plus-as-space?
+                            raw
+                            (str/replace raw "+" "%2B"))]
+              (URLDecoder/decode prepped (.name StandardCharsets/UTF_8)))
+            :cljs
+            (let [prepped (if plus-as-space?
+                            (str/replace raw "+" "%20")
+                            raw)]
+              (js/decodeURIComponent prepped)))
+         (catch #?(:clj Exception :cljs :default) _
+           raw))))))
+
+(defn parse-query-string
+  "Parses a URL query string (with or without leading `?`) into a map.
+   Options:
+   - `:keywordize?` (default `false`): converts keys to keywords when `true`."
+  ([qs] (parse-query-string qs {}))
+  ([qs {:keys [keywordize?]}]
+   (if (str/blank? qs)
+     {}
+     (let [trimmed (str/trim qs)
+           stripped (if (str/starts-with? trimmed "?")
+                      (subs trimmed 1)
+                      trimmed)]
+       (if (str/blank? stripped)
+         {}
+         (reduce (fn [acc pair]
+                   (if (str/blank? pair)
+                     acc
+                     (let [idx (str/index-of pair "=")
+                           raw-k (if idx (subs pair 0 idx) pair)
+                           raw-v (if idx (subs pair (inc idx)) "")
+                           k (decode-uri-component raw-k {:plus-as-space? true})
+                           v (decode-uri-component raw-v {:plus-as-space? true})]
+                       (if (str/blank? k)
+                         acc
+                         (assoc acc (if keywordize? (keyword k) k) v)))))
+                 {}
+                 (str/split stripped #"&")))))))
+
 

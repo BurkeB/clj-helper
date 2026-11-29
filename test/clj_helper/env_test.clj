@@ -29,5 +29,19 @@
           (is (true? (sut/env-bool dotenv "ENABLE_SYNC" false)))
           (is (false? (sut/env-bool dotenv "MISSING_FLAG" false))))
         (finally
-          (.delete tmp))))))
+          (.delete tmp)))))
+
+  (testing "env-kw validates allowed keywords and env-csv parses lists/sets"
+    (let [dotenv {"REG_MODE" " Open "
+                  "BAD_MODE" "wildcard"
+                  "ALLOWED" "Alice@Example.com, bob@example.com , "}]
+      (is (= :open (sut/env-kw dotenv "REG_MODE" :invite-only #{:open :closed :invite-only})))
+      (is (= :invite-only (sut/env-kw dotenv "BAD_MODE" :invite-only #{:open :closed :invite-only})))
+      (is (= :invite-only (sut/env-kw dotenv "MISSING" :invite-only #{:open :invite-only})))
+      (is (= ["Alice@Example.com" "bob@example.com"]
+             (sut/env-csv dotenv "ALLOWED")))
+      (is (= #{"alice@example.com" "bob@example.com"}
+             (sut/env-csv dotenv "ALLOWED" #{} {:lower-case? true :as-set? true})))
+      (is (= ["fallback"] (sut/env-csv dotenv "MISSING" ["fallback"]))))))
+
 

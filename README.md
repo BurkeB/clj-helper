@@ -9,12 +9,15 @@ Designed for cross-platform compatibility, most modules are written in `.cljc`, 
 - **`clj-helper.i18n`**: Simple, lightweight internationalization (i18n) with fallbacks, region support, resolvers, and dynamic scoping (`with-lang`).
 - **`clj-helper.string`**: Random code generation (pseudo-random and cryptographically secure), high-precision unique IDs, string shortening, CSV/integer-list parsing, quote stripping, and parameter formatting.
 - **`clj-helper.vector`**: Advanced vector operations like element swapping (`swap-at`), moving (`move`), block reordering (`reorder-block`), insertion (`insert-at`, `insert-all-at`), and safe lookups.
-- **`clj-helper.url`**: Cross-platform URL hostname extraction (`extract-host`), UTF-8 URI component encoding, and query string building (`build-query-string`).
-- **`clj-helper.env`**: `.env` file parser (`parse-dotenv`, `load-dotenv`) and typed environment lookups (`env-str`, `env-int`, `env-bool`, JVM only).
+- **`clj-helper.url`**: Cross-platform URL hostname extraction (`extract-host`), UTF-8 URI component encoding/decoding (`encode-uri-component`, `decode-uri-component`), and query string building/parsing (`build-query-string`, `parse-query-string`).
+- **`clj-helper.env`**: `.env` file parser (`parse-dotenv`, `load-dotenv`) and typed environment lookups (`env-str`, `env-int`, `env-bool`, `env-kw`, `env-csv`, JVM only).
+- **`clj-helper.log`**: Lightweight thread-safe JVM structured logger (`configure!`, `env->config`, `with-config`, `debug`/`info`/`warn`/`error`) with dual console and size-rotating file output.
+- **`clj-helper.order`**: Cross-platform Base-62 fractional indexing (`pos-between`, `pos-after`, `pos-before`, `initial-positions`, `reorder-position`) for single-delta CRDT/sync and drag-and-drop ordering.
+- **`clj-helper.date`**: Cross-platform ISO-8601 (`YYYY-MM-DD`) calendar date utilities (`today-iso`, `parse-iso-date`, `valid-iso-date?`, `days-between`, `add-days`, `overdue?`).
 - **`clj-helper.filter`**: Multi-attribute filtering (`filter-by-attrs`) supporting wildcards, blacklists, and case-insensitive search.
 - **`clj-helper.map`**: Utilities for updating map values and checking key equality (`key-equals?`).
 - **`clj-helper.binary`**: Multi-byte UTF-8 encoding/decoding, Base64 conversions, and byte buffer helpers (cross-platform).
-- **`clj-helper.crypto`**: SHA-256, SHA-1, and MD5 hashing, plus Base64 encoding (cross-platform, zero extra dependencies).
+- **`clj-helper.crypto`**: SHA-256, SHA-1, and MD5 hashing, Base64 encoding, CSPRNG token generation (`random-bytes`, `random-hex`, `random-token`), and timing-safe comparison (`constant-time=?`) (cross-platform, zero extra dependencies).
 - **`clj-helper.compression`**: String compression and decompression with decompression bomb protection (JVM only, using XZ).
 - **`clj-helper.edn`**: EDN serialization and deserialization helpers (`edn->str`, `str->edn`).
 - **`clj-helper.set`**: Set toggling utilities.
