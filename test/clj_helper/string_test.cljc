@@ -68,16 +68,20 @@
 (deftest unique-id-test
   (testing "unique-id format and length"
     (let [id1 (sut/unique-id)
-          id2 (sut/unique-id "usr")]
+          id2 (sut/unique-id "usr")
+          id3 (sut/unique-id "sess")]
       (is (string? id1))
-      (is (<= (count id1) 32))
+      (is (<= (count id1) 30))
       (is (string? id2))
-      (is (<= (count id2) 32))
+      (is (<= (count id2) 30))
+      (is (clojure.string/includes? id2 "-usr"))
+      (is (<= (count id3) 30))
+      (is (clojure.string/includes? id3 "-sess"))
       (is (not= id1 id2))))
   (testing "backward-compatible get-unique-id"
     (let [id (sut/get-unique-id "USR")]
       (is (string? id))
-      (is (<= (count id) 32)))))
+      (is (<= (count id) 30)))))
 
 (deftest parse-int-test
   (testing "parse-int conversions"

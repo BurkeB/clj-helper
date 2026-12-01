@@ -9,6 +9,7 @@ Designed for cross-platform compatibility, most modules are written in `.cljc`, 
 - **`clj-helper.i18n`**: Simple, lightweight internationalization (i18n) with fallbacks, region support, resolvers, and dynamic scoping (`with-lang`).
 - **`clj-helper.string`**: Random code generation (pseudo-random and cryptographically secure), high-precision unique IDs, string shortening, CSV/integer-list parsing, quote stripping, and parameter formatting.
 - **`clj-helper.vector`**: Advanced vector operations like element swapping (`swap-at`), moving (`move`), block reordering (`reorder-block`), insertion (`insert-at`, `insert-all-at`), and safe lookups.
+- **`clj-helper.tree`**: Cross-platform ID-path-addressed hierarchical tree navigation and mutation (`get-node`, `parent-path`, `next-sibling-path`, `prev-sibling-path`, `insert-node`, `update-node`, `remove-node`, `move-node`, `collect-vals`, `flatten-paths`).
 - **`clj-helper.url`**: Cross-platform URL hostname extraction (`extract-host`), UTF-8 URI component encoding/decoding (`encode-uri-component`, `decode-uri-component`), and query string building/parsing (`build-query-string`, `parse-query-string`).
 - **`clj-helper.env`**: `.env` file parser (`parse-dotenv`, `load-dotenv`) and typed environment lookups (`env-str`, `env-int`, `env-bool`, `env-kw`, `env-csv`, JVM only).
 - **`clj-helper.log`**: Lightweight thread-safe JVM structured logger (`configure!`, `env->config`, `with-config`, `debug`/`info`/`warn`/`error`) with dual console and size-rotating file output.

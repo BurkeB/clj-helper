@@ -7,9 +7,10 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
 
 ---
 
-## [Unreleased]
+## [0.3.0]
 
 ### Added
+- **`clj-helper.tree`** (CLJ/CLJS): Cross-platform ID-path-addressed hierarchical tree navigation and transformation utilities (`id=?`, `get-node`, `parent-path`, `parent-node`, `next-sibling-path`, `prev-sibling-path`, `insert-node`, `update-node`, `remove-node`, `move-node`, `collect-vals`, `flatten-paths`).
 - **`clj-helper.log`** (JVM): Lightweight, thread-safe structured logger with dual console and size-rotating file output (`.1`..`.N`), log-level filtering (`:debug`/`:info`/`:warn`/`:error`/`:off`), `env->config`, `with-config`, structured data maps, and `Throwable` stacktrace formatting.
 - **`clj-helper.order`** (CLJ/CLJS): Cross-platform Base-62 lexicographical fractional indexing (`pos-between`, `pos-after`, `pos-before`, `initial-positions`, `valid-position?`, `reorder-position`) for single-delta CRDT/sync and drag-and-drop list ordering.
 - **`clj-helper.date`** (CLJ/CLJS): Zero-dependency ISO-8601 (`YYYY-MM-DD`) calendar date utilities (`today-iso`, `parse-iso-date`, `format-iso-date`, `valid-iso-date?`, `iso->epoch-day`, `epoch-day->iso`, `days-between`, `add-days`, `overdue?`).
@@ -17,6 +18,9 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
 - **`clj-helper.url`** (CLJ/CLJS): Added hostname extraction (`extract-host`), UTF-8 percent-encoding/decoding (`encode-uri-component`, `decode-uri-component`), and query string building/parsing (`build-query-string`, `parse-query-string`).
 - **`clj-helper.crypto`** (CLJ/CLJS): Added cross-platform CSPRNG token helpers (`random-bytes`, `random-hex`, `random-token`) and timing-safe string comparison (`constant-time=?`).
 - **`clj-helper.i18n`** (CLJ/CLJS): Added global dictionary registry (`set-dictionary!`, `register-dictionary!`, `clear-dictionary!`, `get-dictionary`), `tr` / `tr-in` lookup helpers, single-pass string interpolation (`format-str` supporting `%s`, `%1$s`, `{0}`, `{key}`), and regional locale normalization.
+
+### Fixed
+- **`clj-helper.string`**: Shortened `unique-id` timestamp prefix to 17-character millisecond precision (`YYYYMMDDHHMMSSmmm`) and capped total output length at 30 characters so tags (e.g. `"-sess"`) are preserved and IDs fit inside `VARCHAR(32)` even when EDN-quoted.
 
 ---
 

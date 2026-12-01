@@ -76,13 +76,13 @@
   ([tag]
    (let [now #?(:cljs (.toISOString (new js/Date))
                 :clj (.toString (Instant/now)))
-         timestamp (shorten (string/replace now #"[-:.]" "") 22)
+         timestamp (shorten (string/replace now #"[-:.TZ]" "") 17)
          uniq-part (-> (gensym)
                        name
                        (string/replace #"__" ""))
          base      (str timestamp uniq-part
                         (when tag (str "-" tag)))]
-     (shorten base 32))))
+     (shorten base 30))))
 
 (def get-unique-id
   "Alias for unique-id for backward compatibility."
